@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Settings - Buffer Limit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1>Settings</h1>
+    <div class="note">Update the maximum capacity of the CORBA Buffer (calls setLimit()).</div>
+  </div>
+
+  <div class="card">
+    <h2>Buffer Limit</h2>
+    <form action="consumidor" method="get">
+      <input type="hidden" name="accion" value="setLimit"/>
+      <label>New max capacity</label>
+      <input type="text" name="limit" placeholder="10" required/>
+      <button type="submit">Update Limit</button>
+    </form>
+    <div class="note">After submit, a simple confirmation message will appear below.</div>
+    <div id="submitMessage" class="note" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="footer">
+    <a href="producer.html">Go to Producer</a> · <a href="consumer.html">Go to Consumer</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var status = params.get("status");
+    var msg = params.get("msg");
+    if (!status || !msg) return;
+
+    var box = document.getElementById("submitMessage");
+    if (!box) return;
+    var cls = status === "ok" ? "badge ok" : "badge warn";
+    box.innerHTML = '<span class="' + cls + '">' + (status === "ok" ? "OK" : "Error") + '</span> '
+      + msg;
+  })();
+</script>
+</body>
+</html>
+

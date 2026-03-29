@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:simpleType name="dateDDMMYYYY">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="\d{2}/\d{2}/\d{4}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="interestLevel">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="High"/>
+      <xsd:enumeration value="Medium"/>
+      <xsd:enumeration value="Low"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:element name="news">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="date" type="dateDDMMYYYY"/>
+        <xsd:element name="interest" type="interestLevel"/>
+        <xsd:element name="shortDescription">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="5"/>
+              <xsd:maxLength value="30"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:element name="longDescription" type="xsd:string"/>
+        <xsd:element name="tags" type="xsd:string"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>
+

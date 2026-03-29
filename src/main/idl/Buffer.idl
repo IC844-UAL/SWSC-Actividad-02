@@ -1,0 +1,10 @@
+module BufferApp {
+  interface Buffer {
+    boolean put(in string elemento);
+    boolean get(out string elemento);
+    boolean read(out string elemento);
+    boolean setLimit(in long limit);
+    oneway void shutdown();
+  };
+};
+

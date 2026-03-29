@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Productor - Crear Noticia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1>Productor</h1>
+    <div class="note">Crea una noticia y enviala al sistema.</div>
+  </div>
+
+  <div class="card">
+    <h2>Crear Noticia</h2>
+    <form id="producerForm" action="productor" method="post">
+      <label>Fecha (dd/mm/yyyy)</label>
+      <input type="text" name="date" placeholder="25/03/2026" required pattern="\d{2}/\d{2}/\d{4}"/>
+
+      <label>Nivel de interes</label>
+      <select name="interest" required>
+        <option value="High">Alto</option>
+        <option value="Medium" selected>Medio</option>
+        <option value="Low">Bajo</option>
+      </select>
+
+      <label>Descripcion corta (5-30 caracteres)</label>
+      <input type="text" name="shortDescription" required minlength="5" maxlength="30" placeholder="Resumen corto..."/>
+
+      <label>Descripcion larga</label>
+      <input type="text" name="longDescription" required placeholder="Descripcion detallada..."/>
+
+      <label>Etiquetas (separadas por coma)</label>
+      <input type="text" name="tags" required placeholder="tag1, tag2, tag3"/>
+
+      <button type="submit">Enviar Noticia</button>
+    </form>
+    <div id="sendStatus" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Noticias enviadas (una por linea)</h2>
+    <textarea id="newsLog" class="news-log" readonly
+              placeholder="Aqui veras cada noticia enviada en una nueva linea..."></textarea>
+  </div>
+
+  <div class="footer">
+    <a href="consumer.html">Ir a Consumidor</a> · <a href="settings.html">Configuracion</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var form = document.getElementById("producerForm");
+    var statusEl = document.getElementById("sendStatus");
+    var logEl = document.getElementById("newsLog");
+
+    function decodeHtmlEntities(text) {
+      var t = document.createElement("textarea");
+      t.innerHTML = text;
+      return t.value;
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      var formData = new FormData(form);
+      var params = new URLSearchParams(formData);
+
+      try {
+        var response = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: params.toString()
+        });
+
+        var html = await response.text();
+        var isOk = html.indexOf('badge ok') !== -1;
+        var mark = isOk ? "[OK]" : "[RECHAZADO]";
+        var xmlMatch = html.match(/<pre class="code">([\s\S]*?)<\/pre>/i);
+        var xml = xmlMatch ? decodeHtmlEntities(xmlMatch[1]).trim() : "(XML no disponible en la respuesta)";
+        var line = mark + " " + xml;
+
+        logEl.value += (logEl.value ? "\n" : "") + line;
+        statusEl.innerHTML = isOk
+          ? '<span class="badge ok">Noticia enviada correctamente</span>'
+          : '<span class="badge warn">Noticia rechazada (revisa el motivo en servidor)</span>';
+      } catch (err) {
+        statusEl.innerHTML = '<span class="badge warn">Error de comunicacion con el servidor</span>';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
+

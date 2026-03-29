@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <exec failonerror="true" executable="idlj">
+      <arg value="-fall" />
+      <arg value="-oldImplBase" />
+      <arg value="-td" />
+      <arg value="C:\Users\ilias\Desktop\UAL\DESARROLLO WEB BASADO EN SERVICIOS Y COMPONENTES\Actividad 02\target/generated-sources/corba" />
+      <arg value="C:\Users\ilias\Desktop\UAL\DESARROLLO WEB BASADO EN SERVICIOS Y COMPONENTES\Actividad 02/src/main/idl/Buffer.idl" />
+    </exec>
+  </target>
+</project>
